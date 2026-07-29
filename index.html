@@ -71,6 +71,33 @@
       box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.15);
     }
 
+    .stats {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .stat {
+      flex: 1;
+      background: #f8f9fc;
+      border-radius: 12px;
+      padding: 16px 12px;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      display: block;
+      font-size: 20px;
+      font-weight: 700;
+      color: #4f46e5;
+    }
+
     footer {
       margin-top: 28px;
       font-size: 12px;
@@ -87,12 +114,39 @@
       <span class="dot"></span>
       정상적으로 표시되고 있습니다
     </div>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-label">방문 횟수</span>
+        <span class="stat-value" id="visitCount">-</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">로딩 속도</span>
+        <span class="stat-value" id="loadSpeed">-</span>
+      </div>
+    </div>
+
     <footer id="timestamp"></footer>
   </div>
 
   <script>
     document.getElementById('timestamp').textContent =
       '렌더링 시각: ' + new Date().toLocaleString('ko-KR');
+
+    fetch('https://api.countapi.xyz/hit/my-web4-0729test/visits')
+      .then((res) => res.json())
+      .then((data) => {
+        document.getElementById('visitCount').textContent = data.value.toLocaleString() + '회';
+      })
+      .catch(() => {
+        document.getElementById('visitCount').textContent = '집계 불가';
+      });
+
+    window.addEventListener('load', () => {
+      const [nav] = performance.getEntriesByType('navigation');
+      const loadTime = nav ? Math.round(nav.duration) : Math.round(performance.now());
+      document.getElementById('loadSpeed').textContent = loadTime + ' ms';
+    });
   </script>
 </body>
 </html>
