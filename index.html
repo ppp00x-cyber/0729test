@@ -144,8 +144,9 @@
 
     window.addEventListener('load', () => {
       const [nav] = performance.getEntriesByType('navigation');
-      const loadTime = nav ? Math.round(nav.duration) : Math.round(performance.now());
-      document.getElementById('loadSpeed').textContent = loadTime + ' ms';
+      const loadTimeMs = nav ? nav.duration : performance.now();
+      const loadTimeUs = Math.round(loadTimeMs * 1000);
+      document.getElementById('loadSpeed').textContent = loadTimeUs.toLocaleString() + ' µs';
     });
   </script>
 </body>
